@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { cormorant } from "./fonts";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import Snowfall from "@/components/Snowfall";
 
 const siteUrl = "https://www.heritagefamilyrest.com";
 
@@ -154,6 +155,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(treeHouseAttractionSchema) }}
         />
         {children}
+        <Snowfall />
         <Analytics />
         <FloatingWhatsApp />
       </body>
