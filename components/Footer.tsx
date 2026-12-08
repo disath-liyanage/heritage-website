@@ -83,7 +83,7 @@ export default function Footer() {
 
         <div className="footer-copyright">
           <div className="footer-copyright-wrapper flex justify-center items-center gap-1 flex-col md:flex-row">
-            <span>&copy; 2026 Heritage Family Restaurant. All rights reserved. | Google Maps attribution</span>
+            <span>&copy; {new Date().getFullYear()} Heritage Family Restaurant. All rights reserved. | Google Maps attribution</span>
             <span className="hidden md:inline"> | </span>
             <span>
               Developed by <a href="https://disath.dev" target="_blank" rel="noreferrer" className="hover:underline font-bold hover:text-[#34D399] transition-colors">Disath Liyanage</a>

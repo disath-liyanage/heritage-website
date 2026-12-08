@@ -47,7 +47,7 @@ export default function MapSection() {
                   defaultCenter={center} 
                   defaultZoom={14} 
                   mapId={mapId}
-                  gestureHandling="greedy"
+                  gestureHandling="cooperative"
                   disableDefaultUI={true}
                 >
                   <AdvancedMarker position={center} />
