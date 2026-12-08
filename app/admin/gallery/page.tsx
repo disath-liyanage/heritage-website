@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 
@@ -31,16 +31,13 @@ export default function AdminGalleryPage() {
   const [tags, setTags] = useState<string[]>([]);
   const [customTag, setCustomTag] = useState<string>("");
   const [isDragging, setIsDragging] = useState(false);
+  const selectedFilesRef = useRef<SelectedFile[]>([]);
 
   useEffect(() => {
-    fetchPhotos();
-    return () => {
-      selectedFiles.forEach((f) => URL.revokeObjectURL(f.preview));
-    };
-  }, []);
+    selectedFilesRef.current = selectedFiles;
+  }, [selectedFiles]);
 
-  const fetchPhotos = async () => {
-    setLoading(true);
+  const fetchPhotos = useCallback(async () => {
     const { data, error } = await supabase
       .from("gallery_photos")
       .select("*")
@@ -50,7 +47,17 @@ export default function AdminGalleryPage() {
       setPhotos(data as GalleryPhoto[]);
     }
     setLoading(false);
-  };
+  }, [supabase]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void fetchPhotos();
+    }, 0);
+    return () => {
+      clearTimeout(timer);
+      selectedFilesRef.current.forEach((f) => URL.revokeObjectURL(f.preview));
+    };
+  }, [fetchPhotos]);
 
   const handleFileSelect = (files: FileList | File[]) => {
     const validFiles = Array.from(files).filter((f) => f.type.startsWith("image/"));
@@ -158,8 +165,9 @@ export default function AdminGalleryPage() {
 
       clearSelection();
       fetchPhotos();
-    } catch (error: any) {
-      alert(`Failed to upload photos: ${error?.message || String(error)}`);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      alert(`Failed to upload photos: ${message}`);
     } finally {
       setUploading(false);
     }
@@ -183,8 +191,9 @@ export default function AdminGalleryPage() {
       if (dbError) throw new Error(`Database Error: ${dbError.message}`);
 
       setPhotos((prev) => prev.filter((p) => p.id !== id));
-    } catch (error: any) {
-      alert(`Failed to delete photo: ${error?.message || String(error)}`);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      alert(`Failed to delete photo: ${message}`);
     }
   };
 

@@ -27,11 +27,12 @@ function getImageAlt(category: string) {
 export default function PhotoCarousel({ photos }: PhotoCarouselProps) {
   const [paused, setPaused] = useState(false);
   
-  const safePhotos = Array.isArray(photos) ? photos : [];
-  
-  const loopPhotos = useMemo(() => [...safePhotos, ...safePhotos], [safePhotos]);
+  const loopPhotos = useMemo(() => {
+    const safe = Array.isArray(photos) ? photos : [];
+    return [...safe, ...safe];
+  }, [photos]);
 
-  if (!safePhotos.length) {
+  if (!loopPhotos.length) {
     return null;
   }
 

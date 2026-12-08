@@ -40,42 +40,44 @@ export default function GalleryPhotoExplorer({ photos }: GalleryPhotoExplorerPro
 
   useEffect(() => {
     if (!photos.length) {
-      setSessionOrderedPhotos([]);
       return;
     }
 
     const storageKey = "heritage:gallery-order:v2";
+    const timer = setTimeout(() => {
+      try {
+        const stored = sessionStorage.getItem(storageKey);
+        if (stored) {
+          const parsedIds = JSON.parse(stored);
+          if (Array.isArray(parsedIds)) {
+            const persisted = parsedIds
+              .map((id) => photos.find((p) => p.id === id))
+              .filter((p): p is GalleryPhoto => p !== undefined);
 
-    try {
-      const stored = sessionStorage.getItem(storageKey);
-      if (stored) {
-        const parsedIds = JSON.parse(stored);
-        if (Array.isArray(parsedIds)) {
-          const persisted = parsedIds
-            .map((id) => photos.find((p) => p.id === id))
-            .filter((p): p is GalleryPhoto => p !== undefined);
-            
-          const missing = photos.filter((p) => !parsedIds.includes(p.id));
-          const merged = [...persisted, ...missing];
+            const missing = photos.filter((p) => !parsedIds.includes(p.id));
+            const merged = [...persisted, ...missing];
 
-          if (merged.length === photos.length) {
-            setSessionOrderedPhotos(merged);
-            return;
+            if (merged.length === photos.length) {
+              setSessionOrderedPhotos(merged);
+              return;
+            }
           }
         }
-      }
 
-      const shuffled = [...photos];
-      for (let i = shuffled.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
+        const shuffled = [...photos];
+        for (let i = shuffled.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
 
-      sessionStorage.setItem(storageKey, JSON.stringify(shuffled.map((p) => p.id)));
-      setSessionOrderedPhotos(shuffled);
-    } catch {
-      setSessionOrderedPhotos(photos);
-    }
+        sessionStorage.setItem(storageKey, JSON.stringify(shuffled.map((p) => p.id)));
+        setSessionOrderedPhotos(shuffled);
+      } catch {
+        setSessionOrderedPhotos(photos);
+      }
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [photos]);
 
   const filteredPhotos = useMemo(() => {

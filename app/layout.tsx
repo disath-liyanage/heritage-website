@@ -38,7 +38,7 @@ const restaurantSchema = {
     longitude: "80.3849",
   },
   telephone: "+94716939224",
-  email: "magicaltreehouse2024@gmail.com",
+  email: "info@heritagefamilyrest.com",
   servesCuisine: "Sri Lankan",
   priceRange: "$$",
   openingHours: ["Mo-Su 12:00-15:00", "Mo-Su 18:00-22:00"],
@@ -94,9 +94,6 @@ export const metadata: Metadata = {
     "heritage restaurant",
     "Heritage family rest",
   ],
-  alternates: {
-    canonical: siteUrl,
-  },
   icons: {
     icon: "/images/logo.png",
     apple: "/images/logo.png",
@@ -120,7 +117,7 @@ export const metadata: Metadata = {
     title: "Heritage Family Restaurant | Treehouse Dining, Yatiyanthota",
     description:
       "Riverside Sri Lankan cuisine and The Magical Tree House experience beside the Kelani River near Kithulgala.",
-    images: ["https://www.heritagefamilyrest.com/images/logo.png"],
+    images: ["https://www.heritagefamilyrest.com/images/banner.png"],
   },
 };
 

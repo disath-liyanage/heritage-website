@@ -131,7 +131,7 @@ export default function SplitExperienceClient({ bedImage, tableImage }: SplitExp
               expanding === "menu" ? "bg-white text-black" : "bg-white/25 text-white"
             }`}
           >
-            See What's Cooking
+            See What&apos;s Cooking
           </span>
         </div>
       </a>

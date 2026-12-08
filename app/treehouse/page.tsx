@@ -64,7 +64,7 @@ export default function TreeHousePage() {
               Location is everything. Perched directly above the banks of the pristine Kelani River, you get an uninterrupted, breathtaking view of the water rushing by.
             </p>
             <p className="text-lg leading-relaxed text-[#3E493E]">
-              The constant, soothing sound of the river and the cool breeze rolling off the water create the perfect backdrop for a meal you won't forget anytime soon.
+              The constant, soothing sound of the river and the cool breeze rolling off the water create the perfect backdrop for a meal you won&apos;t forget anytime soon.
             </p>
           </div>
           <div className="relative h-[450px] w-full overflow-hidden rounded-2xl shadow-lg order-1 lg:order-2">
@@ -101,7 +101,7 @@ export default function TreeHousePage() {
       </section>
 
       <section className="bg-[#034128] py-20 text-center text-[#F5F0E8] px-6 my-8" id="reserve">
-        <h2 className="text-4xl font-display mb-4">See What's Cooking</h2>
+        <h2 className="text-4xl font-display mb-4">See What&apos;s Cooking</h2>
         <p className="max-w-2xl mx-auto mb-10 text-[#A1B09F] text-lg">
           A view this good deserves food to match. Before you lock in your reservation, check out our menu packed with authentic, mouth-watering dishes.
         </p>

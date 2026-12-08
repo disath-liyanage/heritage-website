@@ -37,8 +37,16 @@ export default function MapSection() {
 
         <div className="mt-8 overflow-hidden rounded-3xl border border-[#DDCFB9] bg-[#EDE5D8]">
           {!mapsApiKey || !mapId ? (
-            <div className="flex h-[450px] items-center justify-center text-center text-[#5A674F] p-6">
-              contact administrator
+            <div className="flex h-[450px] flex-col items-center justify-center gap-3 p-6 text-center text-[#5A674F]">
+              <p className="text-sm font-medium">Interactive map is currently unavailable.</p>
+              <a
+                href="https://maps.app.goo.gl/zEpzmFWGpsow7ZhH6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-[#2E4830] px-5 py-2 text-sm font-semibold text-[#1C2B1E] transition-colors hover:bg-[#2E4830] hover:text-white"
+              >
+                Open in Google Maps
+              </a>
             </div>
           ) : (
             <div className="relative w-full h-[450px]">

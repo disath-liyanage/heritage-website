@@ -13,17 +13,22 @@ export default function FloatingWhatsApp() {
 
   useEffect(() => {
     hasTriggeredRef.current = false;
-    setShowMessage(false);
+    let showTimer: ReturnType<typeof setTimeout> | undefined;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const resetTimer = setTimeout(() => {
+      setShowMessage(false);
+    }, 0);
 
     if (pathname === "/") {
       const handleScroll = () => {
         if (window.scrollY > window.innerHeight * 0.7) {
           setShowOnHome(true);
-          
+
           if (!hasTriggeredRef.current) {
             hasTriggeredRef.current = true;
-            setTimeout(() => setShowMessage(true), 600);
-            setTimeout(() => setShowMessage(false), 4600);
+            showTimer = setTimeout(() => setShowMessage(true), 600);
+            hideTimer = setTimeout(() => setShowMessage(false), 4600);
           }
         } else {
           setShowOnHome(false);
@@ -31,18 +36,28 @@ export default function FloatingWhatsApp() {
       };
 
       handleScroll();
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
-      
-    } else {
-      if (!pathname?.startsWith("/admin")) {
-        if (!hasTriggeredRef.current) {
-          hasTriggeredRef.current = true;
-          setTimeout(() => setShowMessage(true), 1000);
-          setTimeout(() => setShowMessage(false), 5000);
-        }
+      window.addEventListener("scroll", handleScroll);
+      return () => {
+        clearTimeout(resetTimer);
+        if (showTimer) clearTimeout(showTimer);
+        if (hideTimer) clearTimeout(hideTimer);
+        window.removeEventListener("scroll", handleScroll);
+      };
+    }
+
+    if (!pathname?.startsWith("/admin")) {
+      if (!hasTriggeredRef.current) {
+        hasTriggeredRef.current = true;
+        showTimer = setTimeout(() => setShowMessage(true), 1000);
+        hideTimer = setTimeout(() => setShowMessage(false), 5000);
       }
     }
+
+    return () => {
+      clearTimeout(resetTimer);
+      if (showTimer) clearTimeout(showTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
   }, [pathname]);
 
   if (pathname?.startsWith("/admin")) {

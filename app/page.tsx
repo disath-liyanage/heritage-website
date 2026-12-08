@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import MapSection from "@/components/MapSection";
@@ -9,14 +10,18 @@ import getDiscoveredImages from "@/lib/getImageFiles";
 import { createClient } from "@/lib/supabase/server";
 import { GalleryPhoto } from "@/lib/types/gallery";
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://www.heritagefamilyrest.com",
+  },
+};
+
 export default async function Page() {
   const images = getDiscoveredImages();
   const preferredHeroImage = "/images/Front.jpeg";
   const heroImage = images.includes(preferredHeroImage)
     ? preferredHeroImage
     : images[0];
-
-  const treeHouseImage = images[1] ?? images[0];
 
   const supabase = await createClient();
   const { data: photos } = await supabase

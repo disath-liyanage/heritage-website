@@ -11,7 +11,7 @@ type HeroProps = {
 
 export default function Hero({ imageSrc }: HeroProps) {
   return (
-    <section className="relative flex min-h-screen flex-col overflow-hidden text-white">
+    <section id="home" className="relative flex min-h-screen flex-col overflow-hidden text-white">
       <div className="absolute inset-0 z-0">
         <Image
           src={imageSrc}

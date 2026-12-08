@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 interface Snowflake {
   x: number;
@@ -76,10 +77,12 @@ function createFlake(width: number, height: number, randomY: boolean): Snowflake
 }
 
 export default function Snowfall() {
+  const pathname = usePathname();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isDisabledRoute = pathname?.startsWith("/admin") || pathname === "/login";
 
   useEffect(() => {
-    if (new Date().getMonth() !== 11) return;
+    if (isDisabledRoute || new Date().getMonth() !== 11) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -196,7 +199,9 @@ export default function Snowfall() {
       document.removeEventListener("visibilitychange", handleVisibility);
       motionQuery.removeEventListener("change", handleMotionChange);
     };
-  }, []);
+  }, [isDisabledRoute]);
+
+  if (isDisabledRoute) return null;
 
   return (
     <canvas
