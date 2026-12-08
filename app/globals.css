@@ -124,3 +124,7 @@ html {
     transform: scale(1) translateY(0);
   }
 }
+
+html, body {
+  overscroll-behavior-y: none;
+}
